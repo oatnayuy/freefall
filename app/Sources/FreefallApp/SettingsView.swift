@@ -2,6 +2,11 @@ import FreefallClient
 import FreefallCore
 import SwiftUI
 
+private extension MemoryStore.Entry {
+    // A preference and its source task can share both text and timestamp.
+    var taskRowID: String { "task:\(id)" }
+}
+
 /// Settings: 700 x 520, sidebar + grouped forms.
 struct SettingsView: View {
     enum Pane: String, CaseIterable, Identifiable {
@@ -485,7 +490,7 @@ struct SettingsView: View {
                 ForEach(memoryContents.preferences) { e in
                     LabeledContent("Preference") { Text(e.text).font(T.callout).lineLimit(2).textSelection(.enabled) }
                 }
-                ForEach(memoryContents.tasks) { e in
+                ForEach(memoryContents.tasks, id: \.taskRowID) { e in
                     LabeledContent("Task") { Text(e.text).font(T.callout).lineLimit(1).truncationMode(.middle).textSelection(.enabled) }
                 }
             }
