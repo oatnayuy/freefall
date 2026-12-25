@@ -8,6 +8,7 @@ import Testing
 private func withMemorySettings(_ check: (AppState, SettingsView, URL) throws -> Void) throws {
     let suite = "ai.freefall.app.memory-settings.\(UUID().uuidString)"
     let defaults = try #require(UserDefaults(suiteName: suite))
+    defaults.set("Demo", forKey: "provider")  // Skip first-run model and saved-key discovery.
     let dir = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
     defer {
         defaults.removePersistentDomain(forName: suite)
